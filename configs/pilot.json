@@ -1,0 +1,5 @@
+{
+  "stage": "pilot",
+  "seeds": [101, 102, 103, 104, 105],
+  "episode_steps": 300
+}

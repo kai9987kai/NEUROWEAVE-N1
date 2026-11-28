@@ -1,0 +1,7 @@
+condition,reward_mean,reward_ci95,targets_mean,collisions_mean,firing_hz_mean,cohens_d_vs_n1_hybrid,n_seeds
+n1_full__software_float64__float64,-3.2377,3.0362,1.2,6.8,0.0,0.0,5
+n1_full__hybrid_8bit_dac__float64,-3.2377,3.0362,1.2,6.8,0.0,0.0,5
+n1_full__circuit_4bit_ladder__q8_8,-3.2377,3.0362,1.2,6.8,0.0,0.0,5
+virtual_circuit__hybrid_8bit_dac__float64,-3.2377,3.0362,1.2,6.8,0.0,0.0,5
+simple_mc__hybrid_8bit_dac__float64,-3.2377,3.0362,1.2,6.8,0.0,0.0,5
+lif_ref__hybrid_8bit_dac__float64,-3.2377,3.0362,1.2,6.8,0.0,0.0,5

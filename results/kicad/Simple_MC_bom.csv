@@ -1,0 +1,6 @@
+ref,part,qty,notes
+U1-U4,TLV9064-class Quad Op-Amp (virtual),1,3.3V RRIO; datasheet check required before build
+U_CMP,TLV3201-class Comparator (virtual),1,Push-pull 3.3V spike comparator
+U_SW,TMUX1208-class Analog Switch (virtual),1,Reset and dendritic gating
+R*,1% E96 Metal Film Resistors (virtual),12,Values derived from target tau
+C*,5% C0G/NP0 Ceramic Capacitors (virtual),4,47nF - 220nF low-leakage

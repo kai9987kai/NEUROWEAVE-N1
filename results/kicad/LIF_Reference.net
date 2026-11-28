@@ -1,0 +1,8 @@
+(export (version "E")
+  (design (source "LIF_Reference") (tool "NEUROWEAVE-N1 Virtual Compiler"))
+  (components
+    (comp (ref "U_MEM") (value "LeakyIntegratorRC") (footprint "Virtual:Block"))
+    (comp (ref "U_COMP") (value "ComparatorWithHysteresis") (footprint "Virtual:Block"))
+    (comp (ref "U_PULSE") (value "MonostablePulse") (footprint "Virtual:Block"))
+  )
+)

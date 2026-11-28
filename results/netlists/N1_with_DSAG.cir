@@ -1,0 +1,58 @@
+* NEUROWEAVE-N1 Virtual Analogue Neuron Core Netlist (N1_with_DSAG)
+* Conceptual low-voltage single-supply (3.3V) simulation netlist - NOT fabrication-ready
+.param VDD=3.3 VREST=0.8 VTHRESH=1.15 VRESET=0.6
+VDD_RAIL vdd 0 DC {VDD}
+VREST_REF vrest 0 DC {VREST}
+
+* --- 4 Dendritic Compartments (D1..D4) ---
+* D1_proximal: tau=5.00ms, R=50000.0 Ohm, C=100.0 nF
+V_EXC_1 exc_1 0 PULSE(0 1.0 10m 100u 100u 20m 80m)
+R_EXC_1 exc_1 vd_1 25000.0
+R_LEAK_1 vd_1 vrest 50000.0
+C_DEND_1 vd_1 0 1.000e-07 IC={VREST}
+* D2_distal: tau=20.00ms, R=200000.0 Ohm, C=100.0 nF
+V_EXC_2 exc_2 0 PULSE(0 1.0 10m 100u 100u 20m 80m)
+R_EXC_2 exc_2 vd_2 100000.0
+R_LEAK_2 vd_2 vrest 200000.0
+C_DEND_2 vd_2 0 1.000e-07 IC={VREST}
+* D3_apical: tau=35.00ms, R=350000.0 Ohm, C=100.0 nF
+V_EXC_3 exc_3 0 PULSE(0 1.0 10m 100u 100u 20m 80m)
+R_EXC_3 exc_3 vd_3 175000.0
+R_LEAK_3 vd_3 vrest 350000.0
+C_DEND_3 vd_3 0 1.000e-07 IC={VREST}
+* D4_basal: tau=12.00ms, R=120000.0 Ohm, C=100.0 nF
+V_EXC_4 exc_4 0 PULSE(0 1.0 10m 100u 100u 20m 80m)
+R_EXC_4 exc_4 vd_4 60000.0
+R_LEAK_4 vd_4 vrest 120000.0
+C_DEND_4 vd_4 0 1.000e-07 IC={VREST}
+
+* --- 6 Soma Channels (S1..S6) ---
+* S1_fast: tau=3.00ms, weight=0.500
+R_SOMA_1 vd_1 vs_1 63829.8
+C_SOMA_1 vs_1 0 4.700e-08 IC={VREST}
+* S2_slow: tau=30.00ms, weight=0.400
+R_SOMA_2 vd_2 vs_2 638297.9
+C_SOMA_2 vs_2 0 4.700e-08 IC={VREST}
+* S3_context: tau=25.00ms, weight=0.250
+R_SOMA_3 vd_3 vs_3 531914.9
+C_SOMA_3 vs_3 0 4.700e-08 IC={VREST}
+* S4_integrator: tau=50.00ms, weight=0.350
+R_SOMA_4 vd_4 vs_4 1063829.8
+C_SOMA_4 vs_4 0 4.700e-08 IC={VREST}
+* S5_burst: tau=15.00ms, weight=0.250
+R_SOMA_5 vd_4 vs_5 319148.9
+C_SOMA_5 vs_5 0 4.700e-08 IC={VREST}
+* S6_gating: tau=10.00ms, weight=0.300
+R_SOMA_6 vd_4 vs_6 212766.0
+C_SOMA_6 vs_6 0 4.700e-08 IC={VREST}
+
+* --- Soma Combiner & Membrane Integrator ---
+B_SUM vsoma_sum 0 V = max(0.05, min(3.25, V(vrest) + 0.500*(V(vs_1)-V(vrest)) + 0.400*(V(vs_2)-V(vrest)) + 0.250*(V(vs_3)-V(vrest)) + 0.350*(V(vs_4)-V(vrest)) + 0.250*(V(vs_5)-V(vrest)) + 0.300*(V(vs_6)-V(vrest))))
+R_MEM vsoma_sum vmem 150000.0
+C_MEM vmem 0 100n IC={VREST}
+
+* --- Behavioral Comparator & Spike Output ---
+B_SPIKE v_spike 0 V = (V(vmem) >= {VTHRESH}) ? 3.0 : 0.0
+
+.tran 1.00e-04 0.10
+.end

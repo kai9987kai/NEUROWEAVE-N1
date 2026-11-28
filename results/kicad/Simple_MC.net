@@ -1,0 +1,9 @@
+(export (version "E")
+  (design (source "Simple_MC") (tool "NEUROWEAVE-N1 Virtual Compiler"))
+  (components
+    (comp (ref "U_DEND") (value "LeakyIntegratorRC") (footprint "Virtual:Block"))
+    (comp (ref "U_SUM") (value "SummingAmplifier") (footprint "Virtual:Block"))
+    (comp (ref "U_MEM") (value "LeakyIntegratorRC") (footprint "Virtual:Block"))
+    (comp (ref "U_COMP") (value "ComparatorWithHysteresis") (footprint "Virtual:Block"))
+  )
+)

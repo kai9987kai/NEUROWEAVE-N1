@@ -1,0 +1,7 @@
+neurons,estimated_synapses,dedicated_analog_wires,hybrid_aer_bus_wires,tdm_required_khz,feasible_single_board,notes
+1,0,0,16,0.0,True,Virtual scaling estimate; full fly brain assembly NOT claimed.
+4,2,4,16,0.4,True,Virtual scaling estimate; full fly brain assembly NOT claimed.
+16,36,72,16,7.2,True,Virtual scaling estimate; full fly brain assembly NOT claimed.
+64,605,1210,16,121.0,False,Virtual scaling estimate; full fly brain assembly NOT claimed.
+128,2438,4876,16,487.6,False,Virtual scaling estimate; full fly brain assembly NOT claimed.
+512,39245,78490,20,7849.0,False,Virtual scaling estimate; full fly brain assembly NOT claimed.
